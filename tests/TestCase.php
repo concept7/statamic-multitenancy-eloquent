@@ -2,9 +2,9 @@
 
 namespace Concept7\StatamicMultitenancy\Tests;
 
+use Concept7\StatamicMultitenancy\StatamicMultitenancyServiceProvider;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Orchestra\Testbench\TestCase as Orchestra;
-use Concept7\StatamicMultitenancy\StatamicMultitenancyServiceProvider;
 
 class TestCase extends Orchestra
 {

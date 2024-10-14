@@ -2,9 +2,9 @@
 
 namespace Concept7\StatamicMultitenancy;
 
+use Concept7\StatamicMultitenancy\Commands\StatamicMultitenancyCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
-use Concept7\StatamicMultitenancy\Commands\StatamicMultitenancyCommand;
 
 class StatamicMultitenancyServiceProvider extends PackageServiceProvider
 {
