@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorName\Skeleton\Commands;
+namespace Concept7\StatamicMultitenancy\Commands;
 
 use Illuminate\Console\Command;
 
-class SkeletonCommand extends Command
+class StatamicMultitenancyCommand extends Command
 {
-    public $signature = 'skeleton';
+    public $signature = 'statamic-multitenancy-eloquent';
 
     public $description = 'My command';
 
