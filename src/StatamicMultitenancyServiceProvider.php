@@ -18,8 +18,9 @@ class StatamicMultitenancyServiceProvider extends PackageServiceProvider
         $package
             ->name('statamic-multitenancy-eloquent')
             ->hasConfigFile()
-            ->hasViews()
-            ->hasMigration('alter_statamic_eloquent_table_add_tenant_id_foreign_keys')
-            ->hasCommand(StatamicMultitenancyCommand::class);
+            ->hasMigrations([
+                'alter_statamic_eloquent_table_add_tenant_id_foreign_keys',
+                'alter_users_table_add_tenant_id_foreign_keys'
+            ]);
     }
 }
