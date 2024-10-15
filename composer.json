@@ -19,14 +19,14 @@
         "php": "^8.2",
         "illuminate/contracts": "^10.0||^11.0",
         "illuminate/support": "^10.0||^11.0",
+        "spatie/laravel-multitenancy": "*",
         "spatie/laravel-package-tools": "^1.16.5",
-        "statamic/cms": "^5.31",
         "statamic/eloquent-driver": "^4.15.2"
     },
     "require-dev": {
+        "larastan/larastan": "*",
         "laravel/pint": "^1.18.1",
         "nunomaduro/collision": "^8.4.0||^7.10.0",
-        "larastan/larastan": "^2.9.8",
         "orchestra/testbench": "^9.5.2||^8.22.0",
         "pestphp/pest": "^3.3.2",
         "pestphp/pest-plugin-arch": "^3.0.0",

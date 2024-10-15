@@ -8,7 +8,7 @@ use Spatie\Multitenancy\Contracts\IsTenant;
 
 trait IsTenantAware
 {
-    protected static function bootIsTenantAware()
+    protected static function bootIsTenantAware(): void
     {
         if (app(IsTenant::class)::current()) {
             static::creating(function (Model $model) {
