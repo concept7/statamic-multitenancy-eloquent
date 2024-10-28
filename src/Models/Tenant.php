@@ -2,8 +2,8 @@
 
 namespace Concept7\StatamicMultitenancy\Models;
 
-use Concept7\StatamicMultitenancy\Eloquent\Sites\SiteModel;
 use Concept7\StatamicMultitenancy\Eloquent\Collections\CollectionModel;
+use Concept7\StatamicMultitenancy\Eloquent\Sites\SiteModel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Spatie\Multitenancy\Contracts\IsTenant;
