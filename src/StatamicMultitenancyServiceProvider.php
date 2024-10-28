@@ -14,7 +14,7 @@ class StatamicMultitenancyServiceProvider extends PackageServiceProvider
             ->hasConfigFile()
             ->hasMigrations([
                 'create_tenantables_table',
-                'alter_tenants_table_alter_database_column'
+                'alter_tenants_table_alter_database_column',
             ]);
     }
 }

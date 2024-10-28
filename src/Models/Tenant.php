@@ -2,12 +2,12 @@
 
 namespace Concept7\StatamicMultitenancy\Models;
 
+use Concept7\StatamicMultitenancy\Eloquent\Sites\SiteModel;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Spatie\Multitenancy\Contracts\IsTenant;
 use Spatie\Multitenancy\Models\Concerns\ImplementsTenant;
 use Spatie\Multitenancy\Models\Concerns\UsesLandlordConnection;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
-use Concept7\StatamicMultitenancy\Eloquent\Sites\SiteModel;
 
 class Tenant extends Model implements IsTenant
 {
