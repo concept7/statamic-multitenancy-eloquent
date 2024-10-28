@@ -3,6 +3,7 @@
 namespace Concept7\StatamicMultitenancy\Models;
 
 use Concept7\StatamicMultitenancy\Eloquent\Sites\SiteModel;
+use Concept7\StatamicMultitenancy\Eloquent\Collections\CollectionModel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Spatie\Multitenancy\Contracts\IsTenant;
@@ -17,6 +18,14 @@ class Tenant extends Model implements IsTenant
     public function sites(): MorphToMany
     {
         return $this->morphedByMany(SiteModel::class, 'tenantable')
+            ->withPivot('data')
+            ->withTimestamps()
+            ->using(Tenantable::class);
+    }
+
+    public function collections(): MorphToMany
+    {
+        return $this->morphedByMany(CollectionModel::class, 'tenantable')
             ->withPivot('data')
             ->withTimestamps()
             ->using(Tenantable::class);
