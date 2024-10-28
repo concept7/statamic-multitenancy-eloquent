@@ -1,0 +1,11 @@
+<?php
+
+namespace Concept7\StatamicMultitenancy\Eloquent\Sites;
+
+use Concept7\StatamicMultitenancy\Traits\IsTenantAware;
+use Statamic\Eloquent\Sites;
+
+class SiteModel extends Sites\SiteModel
+{
+    use IsTenantAware;
+}
