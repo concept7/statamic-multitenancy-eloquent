@@ -15,6 +15,11 @@ class Tenant extends Model implements IsTenant
     use ImplementsTenant;
     use UsesLandlordConnection;
 
+    protected $fillable = [
+        'name',
+        'domain',
+    ];
+
     public function sites(): MorphToMany
     {
         return $this->morphedByMany(SiteModel::class, 'tenantable')

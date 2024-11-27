@@ -19,5 +19,9 @@ return new class extends Migration
         Schema::table($this->prefix('collections'), function (Blueprint $table) {
             $table->dropUnique('collections_handle_unique');
         });
+
+        Schema::table($this->prefix('taxonomy_terms'), function (Blueprint $table) {
+            $table->dropUnique('taxonomy_terms_slug_taxonomy_site_unique');
+        });
     }
 };
