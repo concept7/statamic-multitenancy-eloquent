@@ -27,7 +27,7 @@
         "larastan/larastan": "*",
         "laravel/pint": "^1.18.1",
         "nunomaduro/collision": "^8.4.0||^7.10.0",
-        "orchestra/testbench": "^9.5.2||^8.22.0",
+        "orchestra/testbench": "^10.0||9.5.2||^8.22.0",
         "pestphp/pest": "^3.3.2",
         "pestphp/pest-plugin-arch": "^3.0.0",
         "pestphp/pest-plugin-laravel": "^3.0.0",
