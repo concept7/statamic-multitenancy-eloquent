@@ -27,6 +27,7 @@ class TestCase extends Orchestra
     public function getEnvironmentSetUp($app)
     {
         config()->set('database.default', 'testing');
+        config()->set('cache.default', 'file');
 
         $migration = include __DIR__.'/../database/migrations/alter_statamic_eloquent_table_add_tenant_id_foreign_keys.php.stub';
         $migration->up();
