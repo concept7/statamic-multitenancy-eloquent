@@ -30,7 +30,9 @@ class TestCase extends Orchestra
 
         config()->set('statamic.editions.pro', 'pro');
 
-        $migration = include __DIR__.'/../database/migrations/alter_statamic_eloquent_table_add_tenant_id_foreign_keys.php.stub';
-        $migration->up();
+
+        foreach (\Illuminate\Support\Facades\File::allFiles(__DIR__ . '/database/migrations') as $migration) {
+            (include $migration->getRealPath())->up();
+         }
     }
 }
