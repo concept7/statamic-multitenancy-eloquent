@@ -27,18 +27,10 @@ class TestCase extends Orchestra
     public function getEnvironmentSetUp($app)
     {
         config()->set('database.default', 'testing');
-        config()->set('cache.default', 'file');
+
+        config()->set('statamic.editions.pro', 'pro');
 
         $migration = include __DIR__.'/../database/migrations/alter_statamic_eloquent_table_add_tenant_id_foreign_keys.php.stub';
         $migration->up();
-    }
-
-    protected function resolveApplicationConfiguration($app)
-    {
-        parent::resolveApplicationConfiguration($app);
-
-        $app['config']->set('cache.default', 'file');
-        $app['config']->set('statamic.editions.pro', true);
-
     }
 }
