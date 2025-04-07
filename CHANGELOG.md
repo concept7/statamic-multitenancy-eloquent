@@ -1,3 +1,18 @@
 # Changelog
 
 All notable changes to `statamic-multitenancy-eloquent` will be documented in this file.
+
+## Releasde v1.0.0 - 2025-04-07
+
+### What's Changed
+
+* Bump dependabot/fetch-metadata from 2.2.0 to 2.3.0 by @dependabot in https://github.com/concept7/statamic-multitenancy-eloquent/pull/3
+* Bump aglipanci/laravel-pint-action from 2.4 to 2.5 by @dependabot in https://github.com/concept7/statamic-multitenancy-eloquent/pull/4
+* Upgrades by @jhhazelaar in https://github.com/concept7/statamic-multitenancy-eloquent/pull/5
+
+### New Contributors
+
+* @dependabot made their first contribution in https://github.com/concept7/statamic-multitenancy-eloquent/pull/3
+* @jhhazelaar made their first contribution in https://github.com/concept7/statamic-multitenancy-eloquent/pull/5
+
+**Full Changelog**: https://github.com/concept7/statamic-multitenancy-eloquent/compare/0.0.2...1.0.0
