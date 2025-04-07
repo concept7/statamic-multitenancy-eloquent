@@ -36,6 +36,8 @@ class TestCase extends Orchestra
     {
         parent::resolveApplicationConfiguration($app);
 
+        $app['config']->set('cache.default', 'file');
         $app['config']->set('statamic.editions.pro', true);
+
     }
 }
