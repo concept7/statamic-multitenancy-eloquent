@@ -2,6 +2,14 @@
 
 All notable changes to `statamic-multitenancy-eloquent` will be documented in this file.
 
+## Release 1.0.1 - 2025-05-01
+
+### What's Changed
+
+* Add user relationship to tenant model by @jhhazelaar in https://github.com/concept7/statamic-multitenancy-eloquent/pull/6
+
+**Full Changelog**: https://github.com/concept7/statamic-multitenancy-eloquent/compare/1.0.0...1.0.1
+
 ## Releasde v1.0.0 - 2025-04-07
 
 ### What's Changed
