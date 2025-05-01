@@ -1,0 +1,103 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Assets/AssetContainerModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Assets/AssetModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Collections/CollectionModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Entries/EntryModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Entries/UuidEntryModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Fields/BlueprintModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Fields/FieldsetModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Forms/FormModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Forms/SubmissionModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Globals/GlobalSetModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Globals/VariablesModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Sites/SiteModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Structures/NavModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Structures/TreeModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Taxonomies/TaxonomyModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Taxonomies/TermModel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tenants\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/Tokens/TokenModel.php
