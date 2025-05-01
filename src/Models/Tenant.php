@@ -20,6 +20,14 @@ class Tenant extends Model implements IsTenant
         'domain',
     ];
 
+    public function users(): MorphToMany
+    {
+        return $this->morphedByMany(config('auth.providers.users.model'), 'tenantable')
+            ->withPivot('data')
+            ->withTimestamps()
+            ->using(Tenantable::class);
+    }
+
     public function sites(): MorphToMany
     {
         return $this->morphedByMany(SiteModel::class, 'tenantable')
