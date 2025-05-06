@@ -2,6 +2,14 @@
 
 All notable changes to `statamic-multitenancy-eloquent` will be documented in this file.
 
+## Release 1.0.2 - 2025-05-06
+
+### What's Changed
+
+* Remove published attribute, because of issues with update entries by @jhhazelaar in https://github.com/concept7/statamic-multitenancy-eloquent/pull/7
+
+**Full Changelog**: https://github.com/concept7/statamic-multitenancy-eloquent/compare/1.0.1...1.0.2
+
 ## Release 1.0.1 - 2025-05-01
 
 ### What's Changed
