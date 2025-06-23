@@ -9,15 +9,19 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Spatie\Multitenancy\Contracts\IsTenant;
 use Spatie\Multitenancy\Models\Concerns\ImplementsTenant;
 use Spatie\Multitenancy\Models\Concerns\UsesLandlordConnection;
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
 
 class Tenant extends Model implements IsTenant
 {
+    use HasSlug;
     use ImplementsTenant;
     use UsesLandlordConnection;
 
     protected $fillable = [
         'name',
         'domain',
+        'is_landlord',
     ];
 
     public function users(): MorphToMany
@@ -42,5 +46,12 @@ class Tenant extends Model implements IsTenant
             ->withPivot('data')
             ->withTimestamps()
             ->using(Tenantable::class);
+    }
+
+    public function getSlugOptions(): SlugOptions
+    {
+        return SlugOptions::create()
+            ->generateSlugsFrom('name')
+            ->saveSlugsTo('slug');
     }
 }
