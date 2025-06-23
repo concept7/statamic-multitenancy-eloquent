@@ -8,6 +8,4 @@ use Statamic\Eloquent\Entries;
 class EntryModel extends Entries\EntryModel
 {
     use IsTenantAware;
-
-    protected $with = ['tenants'];
 }
