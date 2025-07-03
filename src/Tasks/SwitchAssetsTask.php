@@ -18,7 +18,7 @@ class SwitchAssetsTask implements SwitchTenantTask
         $scheme = request()->getScheme();
         $domain = "{$scheme}://{$tenant->domain}/assets";
 
-        $this->setAssetsPath(storage_path('app/'.$tenant->domain.'/assets'));
+        $this->setAssetsPath(storage_path('app/'.$tenant->slug.'/assets'));
         $this->setAssetsUrl($domain);
     }
 
