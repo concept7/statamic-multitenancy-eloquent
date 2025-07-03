@@ -2,6 +2,16 @@
 
 All notable changes to `statamic-multitenancy-eloquent` will be documented in this file.
 
+## Release 1.1.0 - 2025-07-03
+
+### What's Changed
+
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot in https://github.com/concept7/statamic-multitenancy-eloquent/pull/8
+* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot in https://github.com/concept7/statamic-multitenancy-eloquent/pull/9
+* Add landlord by @jhhazelaar in https://github.com/concept7/statamic-multitenancy-eloquent/pull/10
+
+**Full Changelog**: https://github.com/concept7/statamic-multitenancy-eloquent/compare/1.0.2...1.1.0
+
 ## Release 1.0.2 - 2025-05-06
 
 ### What's Changed
