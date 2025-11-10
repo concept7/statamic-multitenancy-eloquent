@@ -2,10 +2,10 @@
 
 namespace Concept7\StatamicMultitenancy;
 
-use Statamic\Events\EntrySaved;
+use Concept7\StatamicMultitenancy\Sharing\Listeners\ShareEntryWithTenants;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
-use Concept7\StatamicMultitenancy\Sharing\Listeners\ShareEntryWithTenants;
+use Statamic\Events\EntrySaved;
 
 class StatamicMultitenancyServiceProvider extends PackageServiceProvider
 {

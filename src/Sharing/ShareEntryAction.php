@@ -2,16 +2,16 @@
 
 namespace Concept7\StatamicMultitenancy\Sharing;
 
-use Statamic\Entries\Entry;
 use Concept7\StatamicMultitenancy\Models\Tenant;
+use Statamic\Entries\Entry;
 
 class ShareEntryAction
 {
     public function execute(Entry $sourceEntry, array $tenantIds): void
     {
-        $originalTenant  = Tenant::current();
-        $sourceTenantId  = $originalTenant?->id;
-        $sourceSite      = $sourceEntry->locale();
+        $originalTenant = Tenant::current();
+        $sourceTenantId = $originalTenant?->id;
+        $sourceSite = $sourceEntry->locale();
 
         foreach ($tenantIds as $tenantId) {
             if ((string) $tenantId === (string) $sourceTenantId) {
@@ -36,7 +36,7 @@ class ShareEntryAction
     protected function cloneIntoTenantIfSlugMissing(Entry $sourceEntry, string $siteHandle): void
     {
         $collection = $sourceEntry->collectionHandle();
-        $slug       = $sourceEntry->slug();
+        $slug = $sourceEntry->slug();
 
         $exists = Entry::query()
             ->where('collection', $collection)
@@ -57,10 +57,10 @@ class ShareEntryAction
         $data = $sourceEntry->data()
             ->except(['share_to_tenants'])
             ->merge([
-                'shared_clone'        => true,
-                'shared_from'         => $sourceEntry->id(),
-                'shared_from_tenant'  => Tenant::current()?->id,
-                'shared_from_site'    => $siteHandle,
+                'shared_clone' => true,
+                'shared_from' => $sourceEntry->id(),
+                'shared_from_tenant' => Tenant::current()?->id,
+                'shared_from_site' => $siteHandle,
             ])
             ->all();
 

@@ -2,8 +2,8 @@
 
 namespace Concept7\StatamicMultitenancy\Sharing\Listeners;
 
-use Statamic\Events\EntrySaved;
 use Concept7\StatamicMultitenancy\Sharing\ShareEntryAction;
+use Statamic\Events\EntrySaved;
 
 class ShareEntryWithTenants
 {
@@ -14,7 +14,7 @@ class ShareEntryWithTenants
         if (! in_array($entry->collectionHandle(), ['events', 'articles'])) {
             return;
         }
-        
+
         if ($entry->get('shared_clone')) {
             return;
         }
