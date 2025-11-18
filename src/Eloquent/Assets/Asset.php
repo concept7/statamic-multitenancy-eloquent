@@ -30,8 +30,7 @@ class Asset extends Assets\Asset
                         'root' => storage_path('app/'.$tenant->slug.'/assets'),
                     ]
                 )
-            ),
-            storage_path('app/'.$tenant->slug.'/assets')
+            )
         );
     }
 }
