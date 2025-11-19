@@ -38,8 +38,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Concept7\\StatamicMultitenancy\\": "src/",
-            "Concept7\\StatamicMultitenancy\\Database\\Factories\\": "database/factories/"
+            "Concept7\\StatamicMultitenancy\\": "src/"
         }
     },
     "autoload-dev": {
