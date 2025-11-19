@@ -27,7 +27,8 @@ class Asset extends Assets\Asset
                 array_replace(
                     config('filesystems.disks.assets'),
                     [
-                        'root' => storage_path('app/'.$tenant->slug.'/assets'),
+                        'root' => storage_path("app/{$tenant->slug}/assets"),
+                        'url' => "https://{$tenant->domain}/assets",
                     ]
                 )
             )
