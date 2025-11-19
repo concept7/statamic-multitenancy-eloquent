@@ -14,9 +14,4 @@ class ServiceProvider extends AddonServiceProvider
             __DIR__.'/../database/migrations' => database_path('migrations'),
         ], 'statamic-multitenancy-migrations');
     }
-
-    public function bootAddon()
-    {
-
-    }
 }
