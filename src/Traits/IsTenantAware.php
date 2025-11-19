@@ -2,12 +2,12 @@
 
 namespace Concept7\StatamicMultitenancy\Traits;
 
+use Concept7\StatamicMultitenancy\Models\Tenant;
 use Concept7\StatamicMultitenancy\Models\Tenantable;
 use Illuminate\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
-use Concept7\StatamicMultitenancy\Models\Tenant;
 
 trait IsTenantAware
 {

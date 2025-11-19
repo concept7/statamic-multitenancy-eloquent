@@ -2,10 +2,10 @@
 
 namespace Concept7\StatamicMultitenancy\Eloquent\Assets;
 
+use Concept7\StatamicMultitenancy\Models\Tenant;
 use Illuminate\Support\Facades\Storage;
 use Statamic\Eloquent\Assets;
 use Statamic\Filesystem\FlysystemAdapter;
-use Concept7\StatamicMultitenancy\Models\Tenant;
 
 class Asset extends Assets\Asset
 {

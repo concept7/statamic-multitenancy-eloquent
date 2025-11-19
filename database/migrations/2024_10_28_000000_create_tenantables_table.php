@@ -1,9 +1,9 @@
 <?php
 
+use Concept7\StatamicMultitenancy\Models\Tenant;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Concept7\StatamicMultitenancy\Models\Tenant;
 
 return new class extends Migration
 {
