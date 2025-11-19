@@ -2,7 +2,7 @@
 
 namespace Concept7\StatamicMultitenancy\Tests;
 
-use Concept7\StatamicMultitenancy\StatamicMultitenancyServiceProvider;
+use Concept7\StatamicMultitenancy\ServiceProvider;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Orchestra\Testbench\TestCase as Orchestra;
@@ -23,7 +23,7 @@ class TestCase extends Orchestra
     protected function getPackageProviders($app)
     {
         return [
-            StatamicMultitenancyServiceProvider::class,
+            ServiceProvider::class,
         ];
     }
 

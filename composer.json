@@ -20,8 +20,8 @@
         "illuminate/contracts": "^11.0||^12.0",
         "illuminate/support": "^11.0||^12.0",
         "spatie/laravel-multitenancy": "^4.0.2",
-        "spatie/laravel-package-tools": "^1.16.5",
         "spatie/laravel-sluggable": "^3.7",
+        "statamic/cms": "^5.0",
         "statamic/eloquent-driver": "^4.20.2"
     },
     "require-dev": {
@@ -89,7 +89,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Concept7\\StatamicMultitenancy\\StatamicMultitenancyServiceProvider"
+                "Concept7\\StatamicMultitenancy\\ServiceProvider"
             ],
             "aliases": {
                 "StatamicMultitenancy": "Concept7\\StatamicMultitenancy\\Facades\\StatamicMultitenancy"
