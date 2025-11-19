@@ -2,8 +2,8 @@
 
 namespace Concept7\StatamicMultitenancy\Eloquent\Assets;
 
+use Concept7\StatamicMultitenancy\Models\Tenant;
 use Illuminate\Support\Facades\Storage;
-use Spatie\Multitenancy\Contracts\IsTenant;
 use Statamic\Eloquent\Assets;
 use Statamic\Filesystem\FlysystemAdapter;
 
@@ -15,7 +15,7 @@ class Asset extends Assets\Asset
             ->model()
             ->tenants()
             ->where('is_landlord', false)
-            ->whereNot('id', app(IsTenant::class)::current()->getKey())
+            ->whereNot('id', Tenant::current()->getKey())
             ->first();
 
         if (blank($tenant)) {
