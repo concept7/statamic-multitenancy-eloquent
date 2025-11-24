@@ -23,10 +23,6 @@ trait IsTenantAware
     protected static function bootIsTenantAware(): void
     {
         if (Tenant::current()) {
-            static::created(function (Model $model) {
-                $model->tenants()->attach(Tenant::current()->getKey());
-            });
-
             static::addGlobalScope('tenant', function (Builder $builder) {
                 $builder
                     ->whereHas('tenants', function (Builder $query) {
