@@ -6,7 +6,6 @@ use Concept7\StatamicMultitenancy\Models\Tenant;
 use Concept7\StatamicMultitenancy\Models\Tenantable;
 use Illuminate\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 trait IsTenantAware
