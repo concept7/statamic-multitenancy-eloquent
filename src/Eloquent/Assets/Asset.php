@@ -11,6 +11,10 @@ class Asset extends Assets\Asset
 {
     public function disk()
     {
+        if (blank($this->model())) {
+            return $this->container()->disk();
+        }
+
         $tenant = $this
             ->model()
             ->tenants()
