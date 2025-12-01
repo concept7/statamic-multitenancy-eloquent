@@ -2,6 +2,7 @@
 
 namespace Concept7\StatamicMultitenancy\Models;
 
+use Concept7\StatamicMultitenancy\Eloquent\Assets\AssetModel;
 use Concept7\StatamicMultitenancy\Eloquent\Collections\CollectionModel;
 use Concept7\StatamicMultitenancy\Eloquent\Entries\EntryModel;
 use Concept7\StatamicMultitenancy\Eloquent\Sites\SiteModel;
@@ -52,6 +53,14 @@ class Tenant extends Model implements IsTenant
     public function entries(): MorphToMany
     {
         return $this->morphedByMany(EntryModel::class, 'tenantable')
+            ->withPivot('data')
+            ->withTimestamps()
+            ->using(Tenantable::class);
+    }
+
+    public function assets(): MorphToMany
+    {
+        return $this->morphedByMany(AssetModel::class, 'tenantable')
             ->withPivot('data')
             ->withTimestamps()
             ->using(Tenantable::class);
