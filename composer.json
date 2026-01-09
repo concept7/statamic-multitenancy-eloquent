@@ -82,17 +82,18 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "phpstan/extension-installer": true,
-            "pixelfear/composer-dist-plugin": false
+            "pixelfear/composer-dist-plugin": true
         }
     },
     "extra": {
+        "statamic": {
+            "name": "Multitenancy eloquent",
+            "description": "Multitenancy eloquent addon"
+        },
         "laravel": {
             "providers": [
                 "Concept7\\StatamicMultitenancy\\ServiceProvider"
-            ],
-            "aliases": {
-                "StatamicMultitenancy": "Concept7\\StatamicMultitenancy\\Facades\\StatamicMultitenancy"
-            }
+            ]
         }
     },
     "minimum-stability": "dev",

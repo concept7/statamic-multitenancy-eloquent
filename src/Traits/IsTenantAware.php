@@ -21,8 +21,8 @@ trait IsTenantAware
 
     protected static function bootIsTenantAware(): void
     {
-        if (Tenant::current()) {
-            static::addGlobalScope('tenant', function (Builder $builder) {
+        static::addGlobalScope('tenant', function (Builder $builder) {
+            if (Tenant::current()) {
                 $builder
                     ->whereHas('tenants', function (Builder $query) {
                         $query->where('tenant_id', Tenant::current()->getKey());
@@ -31,7 +31,7 @@ trait IsTenantAware
                 if (in_array(Authenticatable::class, class_uses_recursive(self::class))) {
                     $builder->orWhere('super', true);
                 }
-            });
-        }
+            }
+        });
     }
 }
