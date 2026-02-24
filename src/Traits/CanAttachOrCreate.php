@@ -26,11 +26,13 @@ trait CanAttachOrCreate
             $this->exists = true;
         }
 
-        parent::save($options);
+        $result = parent::save($options);
 
         $this->tenants()
             ->syncWithoutDetaching([
                 Tenant::current()->getKey(),
             ]);
+
+        return $result;
     }
 }
