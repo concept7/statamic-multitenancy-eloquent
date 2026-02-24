@@ -15,6 +15,5 @@ class FormModel extends Forms\FormModel
     |
     */
     use CanDetachOrDelete;
-
     use IsTenantAware;
 }
