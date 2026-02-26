@@ -11,6 +11,7 @@ use Statamic\Events\GlobalVariablesCreated;
 use Statamic\Events\NavTreeSaved;
 use Statamic\Events\SubmissionCreated;
 use Statamic\Events\TermCreated;
+use Statamic\Events\UserCreated;
 
 class TenantableSubscriber
 {
@@ -29,5 +30,6 @@ class TenantableSubscriber
         $events->listen(NavTreeSaved::class, fn (NavTreeSaved $event) => $this->handle($event->tree->model()));
         $events->listen(SubmissionCreated::class, fn (SubmissionCreated $event) => $this->handle($event->submission->toModel()));
         $events->listen(TermCreated::class, fn (TermCreated $event) => $this->handle($event->term->model()));
+        $events->listen(UserCreated::class, fn (UserCreated $event) => $this->handle($event->user->model()));
     }
 }
