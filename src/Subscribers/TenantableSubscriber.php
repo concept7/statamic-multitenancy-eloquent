@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Events\Dispatcher;
 use Statamic\Events\AssetCreated;
 use Statamic\Events\CollectionCreated;
+use Statamic\Events\FormSaved;
 use Statamic\Events\GlobalVariablesCreated;
 use Statamic\Events\NavTreeSaved;
 use Statamic\Events\SubmissionCreated;
 use Statamic\Events\TermCreated;
-use Statamic\Events\FormSaved;
 use Statamic\Events\UserCreated;
 
 class TenantableSubscriber
