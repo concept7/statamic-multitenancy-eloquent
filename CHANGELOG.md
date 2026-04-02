@@ -2,6 +2,14 @@
 
 All notable changes to `statamic-multitenancy-eloquent` will be documented in this file.
 
+## Release 1.2.4 - 2026-04-02
+
+### What's Changed
+
+* Drop forms_handle_unique and update changelog workflow branch by @jhhazelaar in https://github.com/concept7/statamic-multitenancy-eloquent/pull/25
+
+**Full Changelog**: https://github.com/concept7/statamic-multitenancy-eloquent/compare/1.2.3...1.2.4
+
 ## Release 1.1.0 - 2025-07-03
 
 ### What's Changed
