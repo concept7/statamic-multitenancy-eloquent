@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Events\Dispatcher;
 use Statamic\Events\AssetCreated;
 use Statamic\Events\CollectionCreated;
-use Statamic\Events\FormSaved;
+use Statamic\Events\FormCreated;
 use Statamic\Events\GlobalVariablesCreated;
 use Statamic\Events\NavTreeSaved;
 use Statamic\Events\SubmissionCreated;
@@ -31,7 +31,7 @@ class TenantableSubscriber
         $events->listen(NavTreeSaved::class, fn (NavTreeSaved $event) => $this->handle($event->tree->model()));
         $events->listen(SubmissionCreated::class, fn (SubmissionCreated $event) => $this->handle($event->submission->toModel()));
         $events->listen(TermCreated::class, fn (TermCreated $event) => $this->handle($event->term->model()));
-        $events->listen(FormSaved::class, fn (FormSaved $event) => $this->handle($event->form->model()));
+        $events->listen(FormCreated::class, fn (FormCreated $event) => $this->handle($event->form->model()));
         $events->listen(UserCreated::class, fn (UserCreated $event) => $this->handle($event->user->model()));
     }
 }
