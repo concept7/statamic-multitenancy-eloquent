@@ -8,12 +8,6 @@ use Statamic\Eloquent\Forms;
 
 class FormModel extends Forms\FormModel
 {
-    /*
-    |
-    | This Trait is added for now, because there are form used
-    | by multiple tenants and we want to avoid cascade deletes
-    |
-    */
     use CanDetachOrDelete;
     use IsTenantAware;
 }
