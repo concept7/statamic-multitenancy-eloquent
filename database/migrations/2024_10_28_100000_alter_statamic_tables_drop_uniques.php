@@ -8,20 +8,24 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table($this->prefix('sites'), function (Blueprint $table) {
-            $table->dropUnique('sites_handle_unique');
-        });
+        $this->dropUniqueIfExists('sites', 'sites_handle_unique');
+        $this->dropUniqueIfExists('trees', 'trees_handle_type_locale_unique');
+        $this->dropUniqueIfExists('collections', 'collections_handle_unique');
+        $this->dropUniqueIfExists('taxonomy_terms', 'taxonomy_terms_slug_taxonomy_site_unique');
+    }
 
-        Schema::table($this->prefix('trees'), function (Blueprint $table) {
-            $table->dropUnique('trees_handle_type_locale_unique');
-        });
+    private function dropUniqueIfExists(string $table, string $index): void
+    {
+        $table = $this->prefix($table);
 
-        Schema::table($this->prefix('collections'), function (Blueprint $table) {
-            $table->dropUnique('collections_handle_unique');
-        });
+        $indexes = Schema::getIndexes($table);
 
-        Schema::table($this->prefix('taxonomy_terms'), function (Blueprint $table) {
-            $table->dropUnique('taxonomy_terms_slug_taxonomy_site_unique');
-        });
+        $exists = collect($indexes)->contains(fn ($idx) => $idx['name'] === $index);
+
+        if ($exists) {
+            Schema::table($table, function (Blueprint $blueprint) use ($index) {
+                $blueprint->dropUnique($index);
+            });
+        }
     }
 };
