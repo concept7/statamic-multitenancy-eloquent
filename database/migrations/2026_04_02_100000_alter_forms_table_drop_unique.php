@@ -8,16 +8,8 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $table = $this->prefix('forms');
-
-        $indexes = Schema::getIndexes($table);
-
-        $exists = collect($indexes)->contains(fn ($idx) => $idx['name'] === 'forms_handle_unique');
-
-        if ($exists) {
-            Schema::table($table, function (Blueprint $table) {
-                $table->dropUnique('forms_handle_unique');
-            });
-        }
+        Schema::table($this->prefix('forms'), function (Blueprint $table) {
+            $table->dropUnique('forms_handle_unique');
+        });
     }
 };

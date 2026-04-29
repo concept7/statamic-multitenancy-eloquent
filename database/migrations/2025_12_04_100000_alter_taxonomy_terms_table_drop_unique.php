@@ -8,16 +8,8 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $table = $this->prefix('taxonomy_terms');
-
-        $indexes = Schema::getIndexes($table);
-
-        $exists = collect($indexes)->contains(fn ($idx) => $idx['name'] === 'taxonomy_terms_slug_taxonomy_site_unique');
-
-        if ($exists) {
-            Schema::table($table, function (Blueprint $table) {
-                $table->dropUnique('taxonomy_terms_slug_taxonomy_site_unique');
-            });
-        }
+        Schema::table($this->prefix('taxonomy_terms'), function (Blueprint $table) {
+            $table->dropUnique('taxonomy_terms_slug_taxonomy_site_unique');
+        });
     }
 };
