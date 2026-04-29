@@ -2,6 +2,14 @@
 
 All notable changes to `statamic-multitenancy-eloquent` will be documented in this file.
 
+## Release v2.0.0 - 2026-04-29
+
+### What's Changed
+
+* Upgrade to Statamic 6 by @jhhazelaar in https://github.com/concept7/statamic-multitenancy-eloquent/pull/26
+
+**Full Changelog**: https://github.com/concept7/statamic-multitenancy-eloquent/compare/1.2.4...2.0.0
+
 ## Release 1.2.4 - 2026-04-02
 
 ### What's Changed
