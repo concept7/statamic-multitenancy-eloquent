@@ -5,6 +5,7 @@ namespace Concept7\StatamicMultitenancy\Subscribers;
 use Concept7\StatamicMultitenancy\Models\Tenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Events\Dispatcher;
+use Statamic\Events\AddonSettingsSaved;
 use Statamic\Events\AssetCreated;
 use Statamic\Events\CollectionCreated;
 use Statamic\Events\FormCreated;
@@ -25,6 +26,7 @@ class TenantableSubscriber
 
     public function subscribe(Dispatcher $events): void
     {
+        $events->listen(AddonSettingsSaved::class, fn (AddonSettingsSaved $event) => $this->handle($event->settings->model()));
         $events->listen(AssetCreated::class, fn (AssetCreated $event) => $this->handle($event->asset->model()));
         $events->listen(CollectionCreated::class, fn (CollectionCreated $event) => $this->handle($event->collection->model()));
         $events->listen(GlobalVariablesCreated::class, fn (GlobalVariablesCreated $event) => $this->handle($event->variables->model()));
