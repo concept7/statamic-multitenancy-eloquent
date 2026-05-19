@@ -2,6 +2,15 @@
 
 All notable changes to `statamic-multitenancy-eloquent` will be documented in this file.
 
+## Release v2.0.1 - 2026-05-19
+
+### What's Changed
+
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/concept7/statamic-multitenancy-eloquent/pull/29
+* Replace addon_settings primary with id column by @jhhazelaar in https://github.com/concept7/statamic-multitenancy-eloquent/pull/30
+
+**Full Changelog**: https://github.com/concept7/statamic-multitenancy-eloquent/compare/2.0.0...2.0.1
+
 ## Release v2.0.0 - 2026-04-29
 
 ### What's Changed
