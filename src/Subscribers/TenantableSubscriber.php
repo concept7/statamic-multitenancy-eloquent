@@ -26,7 +26,7 @@ class TenantableSubscriber
 
     public function subscribe(Dispatcher $events): void
     {
-        $events->listen(AddonSettingsSaved::class, fn (AddonSettingsSaved $event) => $this->handle($event->settings->model()));
+        $events->listen(AddonSettingsSaved::class, fn (AddonSettingsSaved $event) => $this->handle($event->settings->toModel()));
         $events->listen(AssetCreated::class, fn (AssetCreated $event) => $this->handle($event->asset->model()));
         $events->listen(CollectionCreated::class, fn (CollectionCreated $event) => $this->handle($event->collection->model()));
         $events->listen(GlobalVariablesCreated::class, fn (GlobalVariablesCreated $event) => $this->handle($event->variables->model()));
