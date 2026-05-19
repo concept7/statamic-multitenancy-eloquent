@@ -2,7 +2,10 @@
 
 namespace Concept7\StatamicMultitenancy;
 
+use Concept7\StatamicMultitenancy\Eloquent\AddonSettings\AddonSettingsRepository;
+use Statamic\Contracts\Addons\SettingsRepository as AddonSettingsRepositoryContract;
 use Statamic\Providers\AddonServiceProvider;
+use Statamic\Statamic;
 
 class ServiceProvider extends AddonServiceProvider
 {
@@ -13,5 +16,9 @@ class ServiceProvider extends AddonServiceProvider
         $this->publishesMigrations([
             __DIR__.'/../database/migrations' => database_path('migrations'),
         ], 'statamic-multitenancy-migrations');
+
+        if (config('statamic.eloquent-driver.addon_settings.driver', 'file') === 'eloquent') {
+            Statamic::repository(AddonSettingsRepositoryContract::class, AddonSettingsRepository::class);
+        }
     }
 }
