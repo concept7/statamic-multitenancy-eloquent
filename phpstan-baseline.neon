@@ -17,3 +17,15 @@ parameters:
 			identifier: method.notFound
 			count: 1
 			path: src/Subscribers/TenantableSubscriber.php
+
+		-
+			message: '#^Call to an undefined method Statamic\\Contracts\\Addons\\Settings\:\:toModel\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/Eloquent/AddonSettings/AddonSettingsRepository.php
+
+		-
+			message: '#^Call to an undefined method Statamic\\Contracts\\Addons\\Settings\:\:model\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Eloquent/AddonSettings/AddonSettingsRepository.php
