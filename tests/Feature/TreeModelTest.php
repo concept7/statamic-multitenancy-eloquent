@@ -1,6 +1,5 @@
 <?php
 
-use Concept7\StatamicMultitenancy\Eloquent\Structures\CollectionTreeRepository;
 use Concept7\StatamicMultitenancy\Eloquent\Structures\TreeModel;
 use Concept7\StatamicMultitenancy\Models\Tenant;
 use Illuminate\Support\Facades\DB;
@@ -51,8 +50,17 @@ function findEmployeesTree(): mixed
     return app(CollectionTreeRepositoryContract::class)->find('employees', Site::default()->handle());
 }
 
-it('overrides the collection tree repository of the eloquent driver', function () {
-    expect(app(CollectionTreeRepositoryContract::class))->toBeInstanceOf(CollectionTreeRepository::class);
+it('attaches every tree the eloquent driver writes to the current tenant', function () {
+    $tenant = switchToTenant('Live Cooperative');
+
+    $navigationTree = TreeModel::create([
+        'handle' => 'main',
+        'type' => 'nav',
+        'locale' => Site::default()->handle(),
+        'tree' => [],
+    ]);
+
+    expect($navigationTree->tenants()->pluck('tenants.id')->all())->toBe([$tenant->getKey()]);
 });
 
 it('attaches a saved collection tree to the current tenant', function () {
