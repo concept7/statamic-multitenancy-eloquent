@@ -2,6 +2,14 @@
 
 All notable changes to `statamic-multitenancy-eloquent` will be documented in this file.
 
+## v2.0.4 - 2026-09-14
+
+### What's Changed
+
+* Skip tenant attachment when no tenant is current by @jhhazelaar in https://github.com/concept7/statamic-multitenancy-eloquent/pull/35
+
+**Full Changelog**: https://github.com/concept7/statamic-multitenancy-eloquent/compare/2.0.3...2.0.4
+
 ## v2.0.3 - 2026-09-14
 
 ### What's Changed
