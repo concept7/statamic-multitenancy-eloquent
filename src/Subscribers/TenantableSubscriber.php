@@ -19,8 +19,14 @@ class TenantableSubscriber
 {
     public function handle(Model $model): void
     {
+        $tenant = Tenant::current();
+
+        if (blank($tenant)) {
+            return;
+        }
+
         $model->tenants()->syncWithoutDetaching([
-            Tenant::current()->getKey(),
+            $tenant->getKey(),
         ]);
     }
 
