@@ -2,6 +2,14 @@
 
 All notable changes to `statamic-multitenancy-eloquent` will be documented in this file.
 
+## v2.0.2 - 2026-09-14
+
+### What's Changed
+
+* Attach saved collection trees to the tenant by @jhhazelaar in https://github.com/concept7/statamic-multitenancy-eloquent/pull/32
+
+**Full Changelog**: https://github.com/concept7/statamic-multitenancy-eloquent/compare/2.0.1...2.0.2
+
 ## Release v2.0.1 - 2026-05-19
 
 ### What's Changed
