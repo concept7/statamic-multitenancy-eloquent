@@ -2,6 +2,15 @@
 
 All notable changes to `statamic-multitenancy-eloquent` will be documented in this file.
 
+## v2.0.3 - 2026-09-14
+
+### What's Changed
+
+* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/concept7/statamic-multitenancy-eloquent/pull/31
+* Attach trees to the tenant from the model by @jhhazelaar in https://github.com/concept7/statamic-multitenancy-eloquent/pull/33
+
+**Full Changelog**: https://github.com/concept7/statamic-multitenancy-eloquent/compare/2.0.2...2.0.3
+
 ## v2.0.2 - 2026-09-14
 
 ### What's Changed
