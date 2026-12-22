@@ -4,6 +4,7 @@ namespace Concept7\StatamicMultitenancy\Tests;
 
 use Concept7\StatamicMultitenancy\Eloquent\Collections\CollectionModel;
 use Concept7\StatamicMultitenancy\Eloquent\Structures\TreeModel;
+use Concept7\StatamicMultitenancy\Eloquent\Tokens\TokenModel;
 use Concept7\StatamicMultitenancy\Models\Tenant;
 use Concept7\StatamicMultitenancy\ServiceProvider;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -69,6 +70,7 @@ class TestCase extends AddonTestCase
             $driver.'2024_03_07_100000_create_navigation_trees_table.php',
             $driver.'2024_03_07_100000_create_taxonomies_table.php',
             $driver.'2024_03_07_100000_create_terms_table.php',
+            $driver.'2024_03_07_100000_create_tokens_table.php',
             $driver.'2024_07_16_100000_create_sites_table.php',
             __DIR__.'/database/migrations/2024_10_27_000000_create_tenants_table.php',
             $package.'2024_10_28_000000_create_tenantables_table.php',
@@ -99,6 +101,11 @@ class TestCase extends AddonTestCase
         $app['config']->set('statamic.eloquent-driver.collections', [
             'driver' => 'eloquent',
             'model' => CollectionModel::class,
+        ]);
+
+        $app['config']->set('statamic.eloquent-driver.tokens', [
+            'driver' => 'eloquent',
+            'model' => TokenModel::class,
         ]);
 
         $app['config']->set('statamic.eloquent-driver.collection_trees', [
