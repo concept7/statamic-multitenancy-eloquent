@@ -2,28 +2,15 @@
 
 namespace Concept7\StatamicMultitenancy\Eloquent\Tokens;
 
-use Concept7\StatamicMultitenancy\Models\Tenant;
-use Concept7\StatamicMultitenancy\Traits\IsTenantAware;
 use Statamic\Eloquent\Tokens;
 
-class TokenModel extends Tokens\TokenModel
-{
-    use IsTenantAware;
-
-    /**
-     * The tenant scope only finds tokens linked to the current tenant, so a token
-     * (such as a Live Preview token made in the CP) must be linked when it is created.
-     */
-    protected static function booted(): void
-    {
-        static::created(function (self $tokenModel): void {
-            $tenant = Tenant::current();
-
-            if (blank($tenant)) {
-                return;
-            }
-
-            $tokenModel->tenants()->syncWithoutDetaching([$tenant->getKey()]);
-        });
-    }
-}
+/**
+ * Tokens are not tenant aware. They are random, short-lived strings tied to a
+ * session, so a tenant scope protects nothing, and it broke Live Preview: a
+ * token made in the CP was not found again on the front end, and saving the
+ * same token string twice hit the unique index on `tokens.token`.
+ *
+ * The class stays so existing `statamic.eloquent-driver.tokens.model` config
+ * keeps working.
+ */
+class TokenModel extends Tokens\TokenModel {}

@@ -1,6 +1,5 @@
 <?php
 
-use Concept7\StatamicMultitenancy\Eloquent\Tokens\TokenModel;
 use Concept7\StatamicMultitenancy\Models\Tenant;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -19,19 +18,16 @@ function currentTokenTenant(string $name): Tenant
     return $tenant;
 }
 
-it('finds a Live Preview token again in the tenant that made it', function () {
-    $tenant = currentTokenTenant('Live Cooperative');
+it('finds a Live Preview token again while a tenant is current', function () {
+    currentTokenTenant('Live Cooperative');
 
     $token = Token::make(null, LivePreview::class);
     $token->save();
 
-    expect(Token::find($token->token()))
-        ->not->toBeNull()
-        ->and(DB::table('tenantables')->where('tenantable_type', TokenModel::class)->pluck('tenant_id')->all())
-        ->toBe([$tenant->getKey()]);
+    expect(Token::find($token->token()))->not->toBeNull();
 });
 
-it('does not find a token made by another tenant', function () {
+it('finds a token made while another tenant was current', function () {
     currentTokenTenant('Live Cooperative');
 
     $token = Token::make(null, LivePreview::class);
@@ -39,15 +35,23 @@ it('does not find a token made by another tenant', function () {
 
     currentTokenTenant('Bio Cooperative');
 
-    expect(Token::find($token->token()))->toBeNull();
+    expect(Token::find($token->token()))->not->toBeNull();
 });
 
-it('saves a token without a tenant link when no tenant is current', function () {
-    $token = Token::make(null, LivePreview::class);
-    $token->save();
+it('updates the row when the same token string is saved again', function () {
+    currentTokenTenant('Live Cooperative');
 
-    expect(Token::find($token->token()))
-        ->not->toBeNull()
-        ->and(DB::table('tenantables')->where('tenantable_type', TokenModel::class)->count())
-        ->toBe(0);
+    Token::make('live-preview-token', LivePreview::class, ['refresh' => 1])->save();
+    Token::make('live-preview-token', LivePreview::class, ['refresh' => 2])->save();
+
+    expect(DB::table('tokens')->where('token', 'live-preview-token')->count())->toBe(1)
+        ->and(Token::find('live-preview-token')->get('refresh'))->toBe(2);
+});
+
+it('does not link tokens to a tenant', function () {
+    currentTokenTenant('Live Cooperative');
+
+    Token::make(null, LivePreview::class)->save();
+
+    expect(DB::table('tenantables')->count())->toBe(0);
 });
